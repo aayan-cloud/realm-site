@@ -8,7 +8,7 @@ shot-*.png
 brag-output-*/
 
 # build scratch and the internal spec
-work/
+/work/
 SPEC.md
 
 # Python leftovers from building the street
