@@ -11,7 +11,7 @@ ${k.still('dawn', { eager: true })}
 <div class="view__copy">
   <p class="time">6:30 AM</p>
   <h1 class="big">Tell us the business and the&nbsp;town.</h1>
-  <p class="lead">It takes a minute. We reply within a day, by email. Got a message from us on Instagram? You can just answer it there.</p>
+  <p class="lead">It takes a minute. We reply within a day, by email.</p>
 </div>
 </section>
 
@@ -27,7 +27,7 @@ ${k.still('dawn', { eager: true })}
     <div class="field"><label for="detail">Anything else <span>optional</span></label><textarea id="detail" name="detail" rows="4" placeholder="What you’ve tried, what you’d like it to do, when you need it"></textarea></div>
     <button class="btn" type="submit">Send it</button>
     <p class="sheet__msg" role="status" aria-live="polite"></p>
-    <p class="sheet__or">Or message ${k.IG} on Instagram, or write to <a href="mailto:${k.MAIL}">${k.MAIL}</a>. <a href="/privacy">What we do with this</a></p>
+    <p class="sheet__or">Got a message from us on Instagram? Just answer it there. Or message ${k.IG}, or write to <a href="mailto:${k.MAIL}">${k.MAIL}</a>. <a href="/privacy">What we do with this</a></p>
   </form>
   <div class="next">
     <h2 class="big">What happens&nbsp;next</h2>

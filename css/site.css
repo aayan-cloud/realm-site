@@ -279,6 +279,8 @@ main,.foot{position:relative;z-index:1}
 .morning{min-height:120vh;display:grid;gap:34px;align-content:end;padding-top:22vh;padding-bottom:64vh;padding-bottom:64svh}
 .morning .big{overflow-wrap:anywhere;text-shadow:0 2px 40px rgba(15,23,42,.35)}
 .morning .lead{color:var(--bone);text-shadow:0 1px 18px rgba(15,23,42,.7)}
+/* On a phone this text scrolls over the lit shop sign: a dark glow keeps it readable there. */
+@media(max-width:899px){.morning .lead{font-weight:500;text-shadow:0 0 3px rgba(15,23,42,.95),0 0 9px rgba(15,23,42,.95),0 0 18px rgba(15,23,42,.9),0 0 34px rgba(15,23,42,.8)}}
 .sheet{background:var(--paper);color:var(--ink);border-radius:12px;padding:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 50px 100px -40px rgba(7,11,20,.8);width:min(100%,35rem)}
 .field{grid-column:1/-1;display:grid;gap:7px}
 .field label{font-weight:640;font-size:1rem}
