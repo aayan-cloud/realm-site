@@ -13,3 +13,6 @@ SPEC.md
 
 # Python leftovers from building the street
 __pycache__/
+
+# before and after screenshots
+/.shots/

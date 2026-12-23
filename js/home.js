@@ -46,7 +46,7 @@ function lightsOn(instant) {
   const line = document.createElement('p'), lead = document.createElement('p');
   line.className = 'big'; line.innerHTML = 'There<br>you are.';
   lead.className = 'lead';
-  lead.textContent = `That's ${shop ? 'your name' : 'your shop'} in lights. Next, put it on a website: one page for your trade and your town, with an assistant that answers customers when you can't. You see it before you pay anything.`;
+  lead.textContent = `That's ${shop ? 'your name' : 'your shop'} in lights. Next, put it on a website: one page for your trade and your town, with a chat that answers customers when you can't. You see it before you pay anything.`;
   $('hero-on').replaceChildren(line, lead);
   root.dataset.power = 'on';
   $('after').hidden = false;

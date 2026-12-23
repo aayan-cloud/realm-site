@@ -11,8 +11,9 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://realmsystems.net';
-const V = 'night2';
+const V = 'night3';
 const MAIL = 'team@realmsystems.net';
+const IG = '<a href="https://ig.me/m/realmsystems" target="_blank" rel="noopener">@realmsystems</a>';
 const ORDER = ['websites', 'receptionist', 'work', 'automation', '3d', 'start', 'privacy', '404'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -52,7 +53,7 @@ const nav = (p) => {
 const foot = `<footer class="foot">
   <div class="wrap">
     <nav aria-label="Pages"><a href="/websites">Websites</a><a href="/receptionist">AI receptionist</a><a href="/automation">Automation and AI agents</a><a href="/3d">3D product sites</a><a href="/work">Work</a><a href="/start">Get a free preview</a><a href="/privacy">Privacy</a></nav>
-    <p>Realm Systems is a small independent studio. <a href="mailto:${MAIL}">${MAIL}</a></p>
+    <p>Realm Systems is a small independent studio. <a href="mailto:${MAIL}">${MAIL}</a> or ${IG} on Instagram.</p>
     <p class="foot__name" aria-hidden="true">Realm Systems</p>
   </div>
 </footer>`;
@@ -105,7 +106,7 @@ ${foot}
 };
 
 const pages = Object.fromEntries(ORDER.map((s) => [s, require(path.join(ROOT, 'pages', s + '.js'))]));
-const kit = { esc, out, start, still, questions, close, MAIL, next: (slug) => nextDoor(pages[slug]) };
+const kit = { esc, out, start, still, questions, close, MAIL, IG, next: (slug) => nextDoor(pages[slug]) };
 for (const slug of ORDER) {
   const p = pages[slug];
   fs.writeFileSync(path.join(ROOT, slug + '.html'), shell(p, p.body(kit).trim()).replace(/[ \t]+$/gm, ''));
