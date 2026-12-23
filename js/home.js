@@ -7,6 +7,7 @@ const $ = (id) => document.getElementById(id), root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const VIEWS = [0, 3, 1, 2, 4]; // the order the page visits the street in: opening, whole street, window, bedroom, dawn
 let town = null, street = null, picture = null, shop = '', lit = false;
 
 /* A shop name, from the box or from a personal link such as /for/your-shop */
@@ -86,7 +87,7 @@ function frame() {
   town?.setProgress(!lit && typing() ? 0 : p);
   const h = Math.floor(min / 60), text = `${h % 12 || 12}:${String(min % 60).padStart(2, '0')}`;
   if (text !== shown) { shown = text; $('clock').textContent = text; $('ampm').textContent = h < 12 ? 'AM' : 'PM'; }
-  const s = String(Math.round(p)); if (s !== shade) $('stage').dataset.shade = shade = s;
+  const s = String(VIEWS[Math.round(p)]); if (s !== shade) $('stage').dataset.shade = shade = s;
   const at = y + 40, tone = toneBox.find(([a, b]) => at >= a && at < b);
   const next = tone ? tone[2] : y > 60 ? 'scrolled' : 'night'; if ($('nav').dataset.tone !== next) $('nav').dataset.tone = next;
   // Scrolling on turns the lights on too, but never while somebody is still typing in the box
@@ -100,8 +101,8 @@ const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); 
 async function openStreet() {
   if (navigator.connection?.saveData) return;
   try {
-    const { createTown } = await import('./town.js?v=night1');
-    town = await createTown($('town'), { base: '/assets/town/', v: 'night1', reducedMotion: still });
+    const { createTown } = await import('./town.js?v=night2');
+    town = await createTown($('town'), { base: '/assets/town/', v: 'night1', order: VIEWS, reducedMotion: still });
     town.setName(shop || 'Your name here'); settle();
     if (lit) town.setPower(true, { instant: !!picture });
     dropPicture();

@@ -364,7 +364,8 @@ export async function createTown(canvas, opts = {}) {
 
   const PAD = .3, art = document.createElement('canvas'); art.width = 2048; art.height = Math.round(2048 * (m.sign.h + 2 * PAD) / (m.sign.w + 2 * PAD));
   const DPR = 1.75, MAXPX = phone ? 1.6e6 : 4.2e6, RAIN = phone ? 520 : 1100, cam = new Float64Array(7), key = [], U0 = new Float32Array(UB), U1 = new Float32Array(UB);
-  for (let k = 0; k < 5; k++) key.push([m.cams.tall[k], m.cams.wide[k]]);
+  const order = opts.order || [0, 1, 2, 3, 4], far = k => order[k] >= 3 ? 1 : 0; // opening, window, bedroom, whole street, dawn
+  for (const k of order) key.push([m.cams.tall[k], m.cams.wide[k]]);
   let name = '', time = 20, last = 0, raf = 0, wanted = false, lost = false, dead = false, dirty = true, sized = false, scale = 1, W = 0, H = 0;
   let goal = 0, prog = 0, low = 0, drop = 0, on = false, since = 0, master = 0, phoneAt = -99, px = 0, py = 0, sx = 0, sy = 0, pending = null, grain = 0;
   let ms = 16.7, slow = 0, fast = 0, warm = 0, drops = 0, frames = 0;
@@ -400,7 +401,7 @@ export async function createTown(canvas, opts = {}) {
     f[0] = fx / l; f[1] = fy / l; f[2] = fz / l; l = Math.hypot(f[0], f[1]); r[0] = f[1] / l; r[1] = -f[0] / l; r[2] = 0; u[0] = r[1] * f[2]; u[1] = -r[0] * f[2]; u[2] = r[0] * f[1] - r[1] * f[0];
     const ty = Math.tan(cam[6] * Math.PI / 360) * (asp > 1.95 ? Math.sqrt(1.95 / asp) : 1), tx = ty * asp;
     // time of night and the state of every light
-    const dawn = ss(3.2, 3.95, prog), night = 1 - dawn, rain = 1 - ss(3.15, 3.65, prog), street = ss(2.2, 3.05, prog), T = since, sag = on && T < .7 ? 1 - .8 * ss(0, .05, T) * (1 - ss(.28, .7, T)) : 1;
+    const dawn = ss(3.2, 3.95, prog), night = 1 - dawn, rain = 1 - ss(3.15, 3.65, prog), street = lerp(far(i), far(i + 1), ss(.2, 1, t)), T = since, sag = on && T < .7 ? 1 - .8 * ss(0, .05, T) * (1 - ss(.28, .7, T)) : 1;
     const lamp = night * sag * (1 - .04 * (h1(Math.floor(time * 9)) > .985)), pend = master * ss(.8, 1.35, T), neon = master * (T > 1.15 ? T < 1.9 ? .5 : 1 : 0); let goose = 0, let_ = 0;
     for (let k = 0; k < 4; k++) goose += strike(T, .32 + k / 3 * .42, k / 3) / 4; for (let k = 0; k < 6; k++) let_ += strike(T, 1.35 + k / 5 * .62, k * .6) / 6; goose *= master; let_ *= master;
     const ph = clamp((time - phoneAt) / .12) * (1 - ss(3.1, 4.1, time - phoneAt)) * (.92 + .08 * Math.sin(time * 9)), k = .85;
@@ -408,7 +409,7 @@ export async function createTown(canvas, opts = {}) {
     v4(11, lerp(.0085, .17, dawn), lerp(.0200, .41, dawn), lerp(.052, .82, dawn), dawn); v4(12, lerp(.0300, 1.42, dawn), lerp(.0570, 1.02, dawn), lerp(.115, .74, dawn), rain);
     const mo = night * 1.8 + dawn * .50, sh = pend * lerp(1, .42, dawn), si = (goose * .62 + let_ * .30 + neon * .08) * lerp(1, .4, dawn), sr = street * lerp(1.1, .35, dawn);
     v4(13, .44 * mo, .62 * mo, 1.05 * mo, mo); v4(14, 1.2 * lamp * k, .69 * lamp * k, .33 * lamp * k, lamp); v4(15, 1.05 * sh, .66 * sh, .35 * sh, sh); v4(16, 1.05 * si, .54 * si, .22 * si, si); v4(17, 1 * sr, .60 * sr, .30 * sr, sr); v4(18, 1.56 * dawn, 1.08 * dawn, .72 * dawn, dawn);
-    v4(19, since, master, street, ph); v4(20, lamp, lerp(1.12 + .5 * ss(2.2, 3, prog), 1.02, dawn), let_, goose); v4(21, m.sign.c[0], m.sign.c[1], m.sign.c[2], m.sign.w); v4(22, m.sign.h, PAD, .085, W / Math.max(1, canvas.clientWidth || W));
+    v4(19, since, master, street, ph); v4(20, lamp, lerp(1.12 + .5 * street, 1.02, dawn), let_, goose); v4(21, m.sign.c[0], m.sign.c[1], m.sign.c[2], m.sign.w); v4(22, m.sign.h, PAD, .085, W / Math.max(1, canvas.clientWidth || W));
     for (let j = 0; j < 8; j++) { const a = lampsN[j], b = gooseN[j]; a ? v4(23 + j, a[0], a[1], a[2], lamp) : v4(23 + j, 0, 0, -99, 0); b ? v4(31 + j, b[0], b[1], b[2], master * strike(T, .32 + b[3] * .42, b[3]) * lerp(1, .25, dawn)) : v4(31 + j, 0, 0, -99, 0); }
     v4(39, -2 * drop * (1 - ss(0, .7, prog)), 0, 0, 0);
     basis(U1, x, y, z, f, r, u, tx, ty, -1, Math.round(W / 2), Math.round(H / 2)); basis(U0, x, y, z, f, r, u, tx, ty, 1, W, H); return rain;

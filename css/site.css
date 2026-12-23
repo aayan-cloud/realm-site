@@ -61,19 +61,23 @@ html:not([data-power=on]) .home .nav[data-tone=night]:not(:has(.menu[open]))>.bt
 .menu[open] i{transform:rotate(45deg)}
 .menu[open] i::before{transform:rotate(-90deg)}
 .menu nav{position:absolute;inset:100% 0 auto;display:grid;padding:0 var(--pad) 26px;background:var(--night);color:var(--bone);box-shadow:0 40px 60px rgba(0,0,0,.5)}
-.menu nav a{font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:2.5rem;line-height:1;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none}
+.menu nav a{font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(1.7rem,min(8.2vw,5.4vh),2.5rem);line-height:1;padding:clamp(9px,1.7vh,16px) 0;border-top:1px solid var(--rule);text-decoration:none}
 @media(max-width:400px){.nav{gap:6px}.nav>.btn{padding:0 .7em;font-size:.9rem}}
 @media(max-width:380px){.clock span{display:none}}
 @media(max-width:340px){.clock{display:none}.nav{grid-template-columns:1fr auto auto}}
 @media(min-width:900px){
   .nav{gap:34px}
   .nav>.btn{padding:0 1.05em}
-  .menu,.brand br{display:none}
+  .brand br{display:none}
   .brand{gap:12px;font-size:1.0625rem}
-  .links{display:flex;gap:30px;font-weight:560;font-size:1rem}
-  .links a{text-decoration:none;padding:10px 0}
-  .links a:hover{text-decoration:underline;text-decoration-color:var(--orange)}
   .clock{font-size:1.5rem}
+}
+
+@media(min-width:1120px){
+  .menu{display:none}
+  .links{display:flex;gap:clamp(18px,1.9vw,30px);font-weight:560;font-size:1rem;white-space:nowrap}
+  .links a{text-decoration:none;padding:10px 0}
+  .links a:hover,.links a[aria-current]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.35em}
 }
 
 /* the live street behind everything */
@@ -224,8 +228,9 @@ main,.foot{position:relative;z-index:1}
 .js .ticket.in{opacity:1;transform:none;transition:opacity .5s ease,transform .9s var(--ease)}
 @media(min-width:900px){.job{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6vw}.ticket{justify-self:end;margin-right:4vw}}
 
-/* 11:40 the other shops */
-.street{min-height:140vh;padding-top:24vh;padding-bottom:20vh}
+/* right after the lights: what we do */
+.street{min-height:130vh;padding-top:16vh;padding-bottom:20vh}
+.street__act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:30px}
 .street__copy{max-width:41rem}
 .shops{margin-top:clamp(28px,4vw,54px)}
 .shops a{display:grid;gap:4px;padding:20px 0 22px;border-top:1px solid var(--rule);text-decoration:none;transition:border-color .3s}

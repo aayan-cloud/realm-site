@@ -17,7 +17,7 @@
 <link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/assets/town/poster-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/town/poster-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="stylesheet" href="/css/site.css?v=night1">
+<link rel="stylesheet" href="/css/site.css?v=night2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://realmsystems.net/#realm","name":"Realm Systems","url":"https://realmsystems.net/","email":"team@realmsystems.net","logo":"https://realmsystems.net/assets/logo.png","image":"https://realmsystems.net/assets/town/og.jpg","description":"Websites for local businesses, with an assistant that answers customers day and night and sends the owner the job.","areaServed":["United States","Canada"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website","url":"https://realmsystems.net/websites"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI receptionist","url":"https://realmsystems.net/receptionist"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Automation and AI agents","url":"https://realmsystems.net/automation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"3D product site","url":"https://realmsystems.net/3d"}}]},{"@type":"WebSite","@id":"https://realmsystems.net/#site","url":"https://realmsystems.net/","name":"Realm Systems","publisher":{"@id":"https://realmsystems.net/#realm"}}]}</script>
 </head>
 <body class="home">
@@ -26,9 +26,9 @@
 <header class="nav" id="nav" data-tone="night">
   <a class="brand" href="#top" aria-label="Realm Systems, back to the top"><i class="mark" aria-hidden="true"></i><span>Realm <br>Systems</span></a>
   <p class="clock" aria-hidden="true"><b id="clock">9:47</b> <span id="ampm">PM</span></p>
-  <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">How it goes</a></nav>
+  <nav class="links" aria-label="Main"><a href="/websites">Websites</a><a href="/receptionist">AI receptionist</a><a href="/automation">Automation</a><a href="/3d">3D product sites</a><a href="/work">Work</a></nav>
   <a class="btn btn--small" href="#start">Free preview</a>
-  <details class="menu" id="menu"><summary><span class="sr">Menu</span><i aria-hidden="true"></i></summary><nav aria-label="Menu"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">How it goes</a><a href="#start">Free preview</a></nav></details>
+  <details class="menu" id="menu"><summary><span class="sr">Menu</span><i aria-hidden="true"></i></summary><nav aria-label="Menu"><a href="/websites">Websites</a><a href="/receptionist">AI receptionist</a><a href="/automation">Automation and AI agents</a><a href="/3d">3D product sites</a><a href="/work">Work</a><a href="#process">How it goes</a><a href="#start">Free preview</a></nav></details>
 </header>
 
 <div class="stage" id="stage" aria-hidden="true">
@@ -56,12 +56,26 @@
   </form>
   <div class="after" id="after" hidden>
     <a class="btn" href="#start">Get a free preview</a>
-    <a class="text-link" href="#found">See what happens next <span aria-hidden="true">↓</span></a>
+    <a class="text-link" href="#services">See what we do <span aria-hidden="true">↓</span></a>
     <button class="text-link" type="button" id="share">Copy a link to this sign</button>
   </div>
 </section>
 
-<section class="scene chapter" id="found" data-key="1" data-time="21:48">
+<section class="scene street" id="services" data-key="1" data-time="21:47">
+  <div class="street__copy">
+    <p class="time">What we do</p>
+    <h2 class="big">What we can switch&nbsp;on.</h2>
+    <ul class="shops">
+      <li><a href="/websites"><b>Websites</b><span>One page, live within a week of your yes. More pages if you need them.</span></a></li>
+      <li><a href="/receptionist"><b>AI receptionist</b><span>Answers customers on your website day and night, and sends you the job. Texting back missed calls can be built for your line when you sign.</span></a></li>
+      <li><a href="/automation"><b>Automation and AI agents</b><span>The follow-ups and the weekly admin, written for you. Nothing reaches a customer until you tap yes.</span></a></li>
+      <li><a href="/3d"><b>3D product sites</b><span>Your product modeled from real photos, so buyers can turn it and take it apart.</span></a></li>
+    </ul>
+    <p class="street__act"><a class="btn" href="#start">Get a free preview</a><a class="text-link" href="/work">See our work</a></p>
+  </div>
+</section>
+
+<section class="scene chapter" id="found" data-key="2" data-time="21:48">
   <div class="chapter__copy">
     <p class="time">9:48 PM</p>
     <h2 class="big">They find&nbsp;you.</h2>
@@ -92,7 +106,7 @@
   </div>
 </section>
 
-<section class="scene ask" id="ask" data-key="2" data-time="21:51">
+<section class="scene ask" id="ask" data-key="3" data-time="21:51">
   <div class="ask__copy">
     <p class="time">9:51 PM</p>
     <h2 class="big">They ask. It&nbsp;answers.</h2>
@@ -115,7 +129,7 @@
   </div>
 </section>
 
-<section class="scene job" id="job" data-key="2" data-time="21:54" data-notify>
+<section class="scene job" id="job" data-key="3" data-time="21:54" data-notify>
   <div class="job__copy">
     <p class="time">9:54 PM</p>
     <h2 class="big">The job is on your&nbsp;phone.</h2>
@@ -136,19 +150,6 @@
       <div><dt>How soon</dt><dd class="hot">Urgent</dd></div>
     </dl>
   </article>
-</section>
-
-<section class="scene street" id="services" data-key="3" data-time="23:40">
-  <div class="street__copy">
-    <p class="time">11:40 PM</p>
-    <h2 class="big">What we can switch&nbsp;on.</h2>
-    <ul class="shops">
-      <li><a href="/websites"><b>Websites</b><span>One page, live within a week of your yes. More pages if you need them.</span></a></li>
-      <li><a href="/receptionist"><b>AI receptionist</b><span>Answers customers on your website day and night, and sends you the job. Texting back missed calls can be built for your line when you sign.</span></a></li>
-      <li><a href="/automation"><b>Automation and AI agents</b><span>The follow-ups and the weekly admin, written for you. Nothing reaches a customer until you tap yes.</span></a></li>
-      <li><a href="/3d"><b>3D product sites</b><span>Your product modeled from real photos, so buyers can turn it and take it apart.</span></a></li>
-    </ul>
-  </div>
 </section>
 
 <section class="night" id="built" data-tone="scrolled" data-time="03:10">
@@ -220,6 +221,6 @@
   </div>
 </footer>
 
-<script type="module" src="/js/home.js?v=night1"></script>
+<script type="module" src="/js/home.js?v=night2"></script>
 </body>
 </html>

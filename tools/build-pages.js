@@ -11,7 +11,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://realmsystems.net';
-const V = 'night1';
+const V = 'night2';
 const MAIL = 'team@realmsystems.net';
 const ORDER = ['websites', 'receptionist', 'work', 'automation', '3d', 'start', 'privacy', '404'];
 
@@ -36,7 +36,7 @@ ${still(pic, { rain: pic !== 'dawn' })}
 </section>`;
 const nextDoor = (p) => `<a class="door" href="/${p.slug}"><span class="wrap"><span class="time">${p.time}</span><b class="big">${p.h1}</b><span class="door__what">${esc(p.name)}, next door <span aria-hidden="true">→</span></span></span></a>`;
 
-const links = (slug) => [['/work', 'Work'], ['/#services', 'Services'], ['/#process', 'How it goes']]
+const links = (slug, menu) => [['/websites', 'Websites'], ['/receptionist', 'AI receptionist'], ['/automation', menu ? 'Automation and AI agents' : 'Automation'], ['/3d', '3D product sites'], ['/work', 'Work'], ...(menu ? [['/#process', 'How it goes']] : [])]
   .map(([h, t]) => `<a href="${h}"${h === '/' + slug ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 const nav = (p) => {
   // A free look comes with a website. The two kinds of work we quote first ask for a price instead.
@@ -46,7 +46,7 @@ const nav = (p) => {
   <p class="clock" aria-hidden="true"><b>${clock}</b> <span>${half}</span></p>
   <nav class="links" aria-label="Main">${links(p.slug)}</nav>
   <a class="btn btn--small" href="${job}">${say}</a>
-  <details class="menu" id="menu"><summary><span class="sr">Menu</span><i aria-hidden="true"></i></summary><nav aria-label="Menu">${links(p.slug)}<a href="${job}">${say}</a></nav></details>
+  <details class="menu" id="menu"><summary><span class="sr">Menu</span><i aria-hidden="true"></i></summary><nav aria-label="Menu">${links(p.slug, true)}<a href="${job}">${say}</a></nav></details>
 </header>`;
 };
 const foot = `<footer class="foot">
