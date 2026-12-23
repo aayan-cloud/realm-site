@@ -1,7 +1,7 @@
 /**
- * The backend for start.html. Google Apps Script, so it costs nothing and the
- * enquiries land in a Google Sheet Aayan owns rather than on someone else's
- * form service.
+ * The backend for the job form (js/form.js). Google Apps Script, so it costs nothing
+ * and the requests land in the studio's own Google Sheet rather than on someone
+ * else's form service.
  *
  * DEPLOY ONCE (about two minutes):
  *
@@ -12,8 +12,8 @@
  *        Who has access:    Anyone            <- must be Anyone, not "Anyone with
  *                                                the link", or the fetch is blocked
  *      Deploy, then Authorize access and pick the Google account that owns the sheet.
- *   4. Copy the /exec URL it gives you, and paste it into ENDPOINT at the bottom
- *      of start.html. Commit and push. The form is live.
+ *   4. Copy the /exec URL it gives you, and paste it into ENDPOINT at the top of
+ *      js/form.js. Commit and push. The form is live.
  *
  * To redeploy after editing this file: Deploy > Manage deployments > the pencil
  * icon > Version: New version > Deploy. The /exec URL does not change.
@@ -32,10 +32,12 @@ function doPost(e) {
 
     sheet.appendRow(COLUMNS.map(function (key) {
       if (key === 'when') return new Date();
-      return String(body[key] == null ? '' : body[key]).slice(0, 2000);
+      // A leading apostrophe keeps text that starts like a formula as text, so nobody can plant one in the sheet.
+      return String(body[key] == null ? '' : body[key]).slice(0, 2000).replace(/^(?=[=+\-@])/, "'");
     }));
 
-    notify_(body);
+    // The row is saved. A failed email must not tell the visitor that nothing arrived.
+    try { notify_(body); } catch (err) { console.error(err); }
     return reply_({ ok: true });
   } catch (err) {
     // Still 200 - a thrown error in Apps Script returns an HTML error page the

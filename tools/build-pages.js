@@ -1,111 +1,113 @@
-/* Builds the service pages, work.html and privacy.html.
+/* Builds every page except the homepage.
  *
- *   node tools/build-pages.js [version]
+ *   node tools/build-pages.js
  *
- * Every shared piece (head links, footer, scripts, the process steps, the closing section, the
- * four exhibits) is lifted from index.html at build time, so the homepage stays the one source
- * of truth. Copy for each service page lives in pages/<slug>.json; the receptionist proof lives
- * in pages/receptionist-proof.html; the privacy text in pages/privacy.json.
+ * One file per page in pages/ holds its words and its layout. This file holds what they share:
+ * head, nav, footer, questions, the closing section and the search data. Plain HTML comes out next
+ * to index.html. The questions on a page and the questions in its search data come from one list.
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = process.argv[2] || 'pages1';
-const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const pick = (re) => { const m = index.match(re); if (!m) throw new Error('not found in index.html: ' + re); return m[0]; };
-const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const SITE = 'https://realmsystems.net';
+const V = 'night1';
+const MAIL = 'team@realmsystems.net';
+const ORDER = ['websites', 'receptionist', 'work', 'automation', '3d', 'start', 'privacy', '404'];
 
-const FONTS = pick(/<link rel="icon"[\s\S]*?display=swap" rel="stylesheet">/);
-const CSS = index.match(/href="(styles\.css[^"]*)"/)[1];
-const FOOTER = pick(/<footer>[\s\S]*?<\/footer>/);
-const SCRIPTS = pick(/<script src="js\/three\.min\.js">[\s\S]*?<\/script>\s*<script src="js\/sections\.js[^"]*"><\/script>/);
-const PROCESS = pick(/<section class="process"[\s\S]*?<\/section>/);
-const CLOSE = pick(/<section class="close"[\s\S]*?<\/section>/);
-const WORK = pick(/<section class="work"[\s\S]*?<\/section>/);
-const article = (cls) => pick(new RegExp(`<article class="${cls}"[\\s\\S]*?<\\/article>`));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const out = (href, text, extra = '') => `<a href="${href}" target="_blank" rel="noopener"${extra}>${text}</a>`;
+const start = (want) => '/start' + (want ? '?want=' + want : '');
 
-const nav = (want) => `<header class="nav" id="nav"><div class="wrap nav__in"><a class="brand" href="index.html"><img src="assets/realm-mark.png" alt="Realm Systems" width="36" height="36"><span>Realm<br>Systems</span></a><nav aria-label="Main navigation"><a href="work.html">Selected work</a><a href="index.html#services">Services</a><a href="index.html#process">Process</a></nav><a class="nav__cta" href="start.html${want ? '?want=' + want : ''}">Start a job <span aria-hidden="true">↗︎</span></a></div></header>`;
-
-const shell = ({ title, description, body, want, canonical }) => `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="assets/logo.png">
-<link rel="canonical" href="https://realmsystems.net/${canonical}">
-<script>if(/.pages.dev$/.test(location.hostname))location.replace("https://realmsystems.net"+location.pathname+location.search+location.hash);</script>
-${FONTS}
-<link rel="stylesheet" href="${CSS}">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-${nav(want)}
-<canvas id="gl" aria-hidden="true"></canvas>
-<main id="main">
-${body}
-</main>${FOOTER}
-${SCRIPTS}</body></html>
-`;
-
-const closing = (want, l1, l2) => CLOSE
-  .replace(/<h2>[\s\S]*?<\/h2>/, `<h2>${esc(l1)}<br><span class="soft">${esc(l2)}</span></h2>`)
-  .replace('href="start.html"', `href="start.html${want ? '?want=' + want : ''}"`);
-
-const EXHIBITS = {
-  receptionist: () => read('pages/receptionist-proof.html'),
-  websites: () => article('apex'),
-  automation: () => article('lead-project'),
-  '3d': () => article('pcbuild'),
+/* A still from the street, with a shade over it and, where it is raining, rain */
+const still = (name, { eager, rain, alt = '' } = {}) => {
+  const tall = name === 'poster-wide' ? 'poster-tall' : name + '-tall';
+  const img = `<img src="/assets/town/${name}.webp" alt="${esc(alt)}" width="${name === 'poster-wide' ? 1920 : 1600}" height="${name === 'poster-wide' ? 1080 : 900}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<div class="view__pic"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/town/${tall}.webp">${img}</picture><i class="view__shade"></i>${rain ? '<canvas class="rain" aria-hidden="true"></canvas>' : ''}</div>`;
 };
 
-// a service sold in tiers: one column per tier, the shared small print under them. No prices on the site:
-// they go in the written quote.
-const tiers = (pr) => `<h2>${esc(pr.headline)}</h2><div class="tiers">${pr.tiers.map((t) => `<div class="tier"><span class="eyebrow">${esc(t.name)}</span><strong>${esc(t.lead)}</strong><p>${esc(t.text)}</p><ul>${t.items.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('')}</div><div class="tiers__notes"><p>${esc(pr.extras)}</p><p>${esc(pr.note)}</p></div>`;
+const questions = (list, title = 'Questions') => `<div class="answers" id="questions"><h2>${title}</h2><div>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}</div></div>`;
 
-function servicePage(p) {
-  const nn = (i) => String(i + 1).padStart(2, '0');
-  const body = `<section class="hero svc-hero" id="top"><div class="wrap">
-<div class="eyebrow hero__eyebrow"><span>${esc(p.number)} / ${esc(p.service_name)}</span><span class="hero__edition">${esc(p.hero.eyebrow_right)}</span></div>
-<div class="hero__grid"><div class="hero__copy"><h1>${esc(p.hero.headline_line1)}<br><span>${esc(p.hero.headline_line2)}</span></h1><p class="lead">${esc(p.hero.lead)}</p><div class="hero__cta"><a class="btn" href="start.html?want=${p.want}">Start a job <span aria-hidden="true">↗︎</span></a><a class="text-link" href="mailto:team@realmsystems.net">or email team@realmsystems.net</a></div></div>
-<aside class="pricecard"><span class="eyebrow">How you pay</span><strong>${esc(p.price.amount)}</strong><small>${esc(p.price.terms)}</small><ul>${p.price.included.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></aside></div>
-<div class="hero__bottom"><span>${esc(p.price.note)}</span><a href="#proof">See the proof <span aria-hidden="true">↓</span></a></div>
-</div></section>
-<section class="block" id="problem"><div class="wrap"><div class="section-top"><span class="eyebrow">The problem</span><span class="mono">01 / 05</span></div><h2>${esc(p.problem.headline)}</h2><div class="points">${p.problem.points.map((x, i) => `<div><span class="mono">${nn(i)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}</div></div></section>
-<section class="block" id="get"><div class="wrap"><div class="section-top"><span class="eyebrow">What you get</span><span class="mono">02 / 05</span></div><h2>${esc(p.get.headline)}</h2><ul class="gets">${p.get.items.map((x, i) => `<li><span class="mono">${nn(i)}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join('')}</ul></div></section>
-<section class="block svc-proof" id="proof"><div class="wrap"><div class="section-top"><span class="eyebrow">Proof</span><span class="mono">03 / 05</span></div><h2>${esc(p.proof.headline)}</h2>
-${EXHIBITS[p.slug]()}
-<p class="proof-caption">${esc(p.proof.caption)}</p></div></section>
-<section class="block" id="price"><div class="wrap"><div class="section-top"><span class="eyebrow">How you pay</span><span class="mono">04 / 05</span></div>${p.price.tiers ? tiers(p.price) : `<div class="pricerow"><div><strong>${esc(p.price.amount)}</strong><small>${esc(p.price.terms)}</small></div><div><ul>${p.price.included.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(p.price.extras)}</p><p>${esc(p.price.note)}</p></div></div>`}</div></section>
-${PROCESS}
-<section class="block" id="faq"><div class="wrap"><div class="section-top"><span class="eyebrow">Questions</span><span class="mono">05 / 05</span></div><div class="faq">${p.faq.map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}</div></div></section>
-${closing(p.want, p.close.headline_line1, p.close.headline_line2)}`;
-  return shell({ title: p.page_title, description: p.meta_description, body, want: p.want, canonical: p.slug });
-}
+/* The end of every page: the lit shop and one thing to do, then the next door down the street */
+const close = ({ title, text, button = 'Get a free preview', want = '', pic = 'shop-on' }) => `<section class="view view--close" data-tone="night">
+${still(pic, { rain: pic !== 'dawn' })}
+<div class="view__copy"><h2 class="big">${title}</h2><p class="lead">${text}</p>
+<p class="view__act"><a class="btn" href="${start(want)}">${button}</a><a class="text-link" href="mailto:${MAIL}">or write to ${MAIL}</a></p></div>
+</section>`;
+const nextDoor = (p) => `<a class="door" href="/${p.slug}"><span class="wrap"><span class="time">${p.time}</span><b class="big">${p.h1}</b><span class="door__what">${esc(p.name)}, next door <span aria-hidden="true">→</span></span></span></a>`;
 
-function workPage() {
-  const body = WORK.replace('<span class="mono">01 / 04</span>', '<span class="mono">01 / 04</span>')
-    + '\n' + closing('', 'Tell us the', 'business and the city.');
-  return shell({ title: 'Selected work - Realm Systems', description: 'Three things that exist: a four-stroke engine and a PC you can take apart, a live website, and an automation we run ourselves. Built, not mocked up.', body, want: '', canonical: 'work' });
-}
+const links = (slug) => [['/work', 'Work'], ['/#services', 'Services'], ['/#process', 'How it goes']]
+  .map(([h, t]) => `<a href="${h}"${h === '/' + slug ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+const nav = (p) => {
+  // A free look comes with a website. The two kinds of work we quote first ask for a price instead.
+  const [clock, half] = p.time.split(' '), say = p.quoted ? 'Get a price' : 'Free preview', job = p.slug === 'start' ? '#job-form' : start(p.want);
+  return `<header class="nav" id="nav" data-tone="${p.tone || 'night'}">
+  <a class="brand" href="/" aria-label="Realm Systems, home"><i class="mark" aria-hidden="true"></i><span>Realm <br>Systems</span></a>
+  <p class="clock" aria-hidden="true"><b>${clock}</b> <span>${half}</span></p>
+  <nav class="links" aria-label="Main">${links(p.slug)}</nav>
+  <a class="btn btn--small" href="${job}">${say}</a>
+  <details class="menu" id="menu"><summary><span class="sr">Menu</span><i aria-hidden="true"></i></summary><nav aria-label="Menu">${links(p.slug)}<a href="${job}">${say}</a></nav></details>
+</header>`;
+};
+const foot = `<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Pages"><a href="/websites">Websites</a><a href="/receptionist">AI receptionist</a><a href="/automation">Automation and AI agents</a><a href="/3d">3D product sites</a><a href="/work">Work</a><a href="/start">Get a free preview</a><a href="/privacy">Privacy</a></nav>
+    <p>Realm Systems is a small independent studio. <a href="mailto:${MAIL}">${MAIL}</a></p>
+    <p class="foot__name" aria-hidden="true">Realm Systems</p>
+  </div>
+</footer>`;
 
-function privacyPage(d) {
-  const body = `<section class="hero" id="top"><div class="wrap"><div class="eyebrow hero__eyebrow"><span>Privacy</span><span class="hero__edition">Updated ${esc(d.updated)}</span></div><h1 class="prose-title">${esc(d.title)}</h1><p class="lead">${esc(d.lead)}</p></div></section>
-<section class="block" id="policy"><div class="wrap prose">${d.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.p.map((t) => `<p>${esc(t)}</p>`).join('')}`).join('')}</div></section>
-${closing('', 'Questions about', 'your data? Ask.')}`;
-  return shell({ title: d.page_title, description: d.meta_description, body, want: '', canonical: 'privacy' });
-}
+const data = (p) => {
+  const url = `${SITE}/${p.slug}`, graph = [];
+  if (p.service) graph.push({ '@type': 'Service', '@id': url + '#service', name: p.service.name, serviceType: p.service.type, description: p.service.text, url, provider: { '@id': SITE + '/#realm' }, areaServed: ['United States', 'Canada'] });
+  if (p.faq) graph.push({ '@type': 'FAQPage', '@id': url + '#questions', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Realm Systems', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.name, item: url }] });
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+};
 
-const out = [];
-for (const slug of ['receptionist', 'websites', 'automation', '3d']) {
-  const file = path.join(ROOT, 'pages', slug + '.json');
-  if (!fs.existsSync(file)) { console.log('skip', slug, '(no copy yet)'); continue; }
-  const p = JSON.parse(fs.readFileSync(file, 'utf8'));
-  fs.writeFileSync(path.join(ROOT, slug + '.html'), servicePage(p));
-  out.push(slug + '.html');
+const shell = (p, body) => {
+  const lost = p.slug === '404', url = `${SITE}/${p.slug}`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+${lost ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Realm Systems"><meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(p.og || p.title)}"><meta property="og:description" content="${esc(p.description)}">
+<meta property="og:image" content="${SITE}/assets/town/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A corner shop with its lights on, on a dark wet main street">
+<meta name="twitter:card" content="summary_large_image">`}
+<meta name="theme-color" content="#070B14">
+<script>(function(l){if(l.hostname==="realmsystems.pages.dev"||l.hostname==="aayan-cloud.github.io")l.replace("${SITE}"+l.pathname.replace(/^\\/realm-site(?=\\/|$)/,"")+l.search+l.hash)})(location);document.documentElement.classList.add("js")</script>
+<link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+${p.preload || ''}<link rel="stylesheet" href="/css/site.css?v=${V}">
+<link rel="stylesheet" href="/css/pages.css?v=${V}">
+${lost ? '' : data(p)}
+</head>
+<body class="page page--${lost ? 'lost' : p.slug === '3d' ? 'threed' : p.slug}">
+<a class="skip" href="#main">Skip to content</a>
+
+${nav(p)}
+
+<main id="main">
+${body}
+</main>
+
+${foot}
+
+<script type="module" src="/js/page.js?v=${V}"></script>
+</body>
+</html>
+`;
+};
+
+const pages = Object.fromEntries(ORDER.map((s) => [s, require(path.join(ROOT, 'pages', s + '.js'))]));
+const kit = { esc, out, start, still, questions, close, MAIL, next: (slug) => nextDoor(pages[slug]) };
+for (const slug of ORDER) {
+  const p = pages[slug];
+  fs.writeFileSync(path.join(ROOT, slug + '.html'), shell(p, p.body(kit).trim()).replace(/[ \t]+$/gm, ''));
 }
-fs.writeFileSync(path.join(ROOT, 'work.html'), workPage()); out.push('work.html');
-if (fs.existsSync(path.join(ROOT, 'pages', 'privacy.json'))) { fs.writeFileSync(path.join(ROOT, 'privacy.html'), privacyPage(JSON.parse(read('pages/privacy.json')))); out.push('privacy.html'); }
-console.log('built:', out.join(', '), '| css', CSS, '| v', V);
+console.log('built:', ORDER.map((s) => s + '.html').join(', '));

@@ -2,208 +2,77 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start a job - Realm Systems</title>
-<meta name="description" content="Tell us the business and the city. You get a fixed price and a delivery date in writing within a day, and nothing is owed for asking.">
-<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Get a free preview | Realm Systems</title>
+<meta name="description" content="Tell us the business and the town. We reply within a day, by email, and you see it before you pay anything.">
 <link rel="canonical" href="https://realmsystems.net/start">
-<script>if(/.pages.dev$/.test(location.hostname))location.replace("https://realmsystems.net"+location.pathname+location.search+location.hash);</script>
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800;900&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script>document.documentElement.className += ' js';</script>
-<link rel="stylesheet" href="start.css?v=stage4">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Realm Systems"><meta property="og:url" content="https://realmsystems.net/start">
+<meta property="og:title" content="Tell us the business and the town."><meta property="og:description" content="Tell us the business and the town. We reply within a day, by email, and you see it before you pay anything.">
+<meta property="og:image" content="https://realmsystems.net/assets/town/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A corner shop with its lights on, on a dark wet main street">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<script>(function(l){if(l.hostname==="realmsystems.pages.dev"||l.hostname==="aayan-cloud.github.io")l.replace("https://realmsystems.net"+l.pathname.replace(/^\/realm-site(?=\/|$)/,"")+l.search+l.hash)})(location);document.documentElement.classList.add("js")</script>
+<link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=night1">
+<link rel="stylesheet" href="/css/pages.css?v=night1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Realm Systems","item":"https://realmsystems.net/"},{"@type":"ListItem","position":2,"name":"Free preview","item":"https://realmsystems.net/start"}]}]}</script>
 </head>
-<body>
+<body class="page page--start">
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="brand" href="index.html"><img src="assets/realm-mark.png" alt="" width="40" height="40"><span>Realm<br>Systems</span></a>
-    <a class="back" href="index.html">Back to the site</a>
-  </div>
+<header class="nav" id="nav" data-tone="night">
+  <a class="brand" href="/" aria-label="Realm Systems, home"><i class="mark" aria-hidden="true"></i><span>Realm <br>Systems</span></a>
+  <p class="clock" aria-hidden="true"><b>6:30</b> <span>AM</span></p>
+  <nav class="links" aria-label="Main"><a href="/work">Work</a><a href="/#services">Services</a><a href="/#process">How it goes</a></nav>
+  <a class="btn btn--small" href="#job-form">Free preview</a>
+  <details class="menu" id="menu"><summary><span class="sr">Menu</span><i aria-hidden="true"></i></summary><nav aria-label="Menu"><a href="/work">Work</a><a href="/#services">Services</a><a href="/#process">How it goes</a><a href="#job-form">Free preview</a></nav></details>
 </header>
 
-<main class="wrap top">
-  <div class="cols">
+<main id="main">
+<section class="view view--dawn" data-tone="night">
+<div class="view__pic"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/town/dawn-tall.webp"><img src="/assets/town/dawn.webp" alt="" width="1600" height="900" fetchpriority="high"></picture><i class="view__shade"></i></div>
+<div class="view__copy">
+  <p class="time">6:30 AM</p>
+  <h1 class="big">Tell us the business and the&nbsp;town.</h1>
+  <p class="lead">It takes a minute. We reply within a day, by email.</p>
+</div>
+</section>
 
-    <div>
-      <span class="label">Start a job</span>
-      <h1 style="margin-top:.7rem">Tell us the business and the city.</h1>
-      <p class="lead" style="margin-top:1.1rem">
-        Nothing is owed for asking. You get a fixed price and a delivery date in writing within a day,
-        and you decide from there.
-      </p>
-
-      <div class="card" style="margin-top:1.8rem">
-        <form id="f" novalidate>
-          <div class="field">
-            <label for="business">Business name</label>
-            <input id="business" name="business" autocomplete="organization" required>
-          </div>
-
-          <div class="pair">
-            <div class="field">
-              <label for="trade">What the business does</label>
-              <input id="trade" name="trade" placeholder="Plumbing, roofing, cleaning" required>
-            </div>
-            <div class="field">
-              <label for="city">City</label>
-              <input id="city" name="city" autocomplete="address-level2" placeholder="Houston, Calgary" required>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="want">What you want</label>
-            <select id="want" name="want">
-              <option value="website">Website</option>
-              <option value="receptionist">AI receptionist (text-back)</option>
-              <option value="receptionist-voice">AI receptionist with voice</option>
-              <option value="automation">Automation or AI agent</option>
-              <option value="3d">3D product site</option>
-              <option value="unsure" selected>Not sure yet</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="contact">Your email</label>
-            <input id="contact" name="contact" autocomplete="email" type="email" inputmode="email" placeholder="you@example.com" required>
-          </div>
-
-          <div class="field">
-            <label for="site">Your current website <span class="hint">- leave empty if there isn't one</span></label>
-            <input id="site" name="site" type="url" inputmode="url" placeholder="https://">
-          </div>
-
-          <div class="field">
-            <label for="detail">Anything else <span class="hint">- optional</span></label>
-            <textarea id="detail" name="detail" placeholder="What you have tried, what went wrong, when you need it."></textarea>
-          </div>
-
-          <div class="send">
-            <button class="btn btn--accent" id="go" type="submit">Send it</button>
-            <span class="note">We reply within a day. Or email <a href="mailto:team@realmsystems.net">team@realmsystems.net</a>.</span>
-          </div>
-          <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-
-    <aside>
-      <span class="label">What happens next</span>
-      <div class="steps">
-        <div class="step">
-          <div class="step__n">1</div>
-          <div>
-            <h3>You get a quote, not a pitch.</h3>
-            <p>Within a day: a fixed price and a delivery date, in writing. Nothing starts until you say yes.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__n">2</div>
-          <div>
-            <h3>We build it on your real business.</h3>
-            <p>You see it working with your name, your number and your area, not a mockup.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__n">3</div>
-          <div>
-            <h3>Pay on delivery. It's yours.</h3>
-            <p>The site, the automation or the agent is yours. Monthly services run month to month.</p>
-          </div>
-        </div>
-      </div>
-    </aside>
-
+<section class="paper order" data-tone="paper">
+<div class="wrap order__in">
+  <form class="sheet" id="job-form" data-enquiry action="mailto:team@realmsystems.net" method="post" enctype="text/plain">
+    <div class="field field--half"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required></div>
+    <div class="field field--half"><label for="city">Town</label><input id="city" name="city" autocomplete="address-level2" required></div>
+    <div class="field field--half"><label for="trade">What you do</label><input id="trade" name="trade" placeholder="Tree work, plumbing" required></div>
+    <div class="field field--half"><label for="contact">Your email</label><input id="contact" name="contact" type="email" inputmode="email" autocomplete="email" required></div>
+    <div class="field"><label for="want">What you want</label><select id="want" name="want"><option value="website">Website with the assistant</option><option value="website-only">Website on its own</option><option value="receptionist">AI receptionist by text</option><option value="receptionist-voice">AI receptionist by voice</option><option value="automation">Automation or AI agent</option><option value="3d">3D product site</option><option value="unsure" selected>Not sure yet</option></select></div>
+    <div class="field"><label for="site">Your website or Facebook page <span>optional</span></label><input id="site" name="site" inputmode="url" autocapitalize="off" spellcheck="false"></div>
+    <div class="field"><label for="detail">Anything else <span>optional</span></label><textarea id="detail" name="detail" rows="4" placeholder="What you’ve tried, what you’d like it to do, when you need it"></textarea></div>
+    <button class="btn" type="submit">Send it</button>
+    <p class="sheet__msg" role="status" aria-live="polite"></p>
+    <p class="sheet__or">Or write to <a href="mailto:team@realmsystems.net">team@realmsystems.net</a>. <a href="/privacy">What we do with this</a></p>
+  </form>
+  <div class="next">
+    <h2 class="big">What happens&nbsp;next</h2>
+    <ol>
+      <li><h3>We write back within a day.</h3><p>By email. The person who answers you is the person who builds your site. Everything stays in writing, and there’s no call to sit through.</p></li>
+      <li><h3>You see it, or you see the price.</h3><p>For a website, we build a preview with your name on it, then send you the price in writing. For anything else, you get a fixed price and a date in writing before any work starts.</p></li>
+      <li><h3>You decide.</h3><p>Looking costs nothing. If it isn’t for you, that’s the end of it.</p></li>
+    </ol>
   </div>
+</div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>Realm Systems</span>
-    <span><a href="mailto:team@realmsystems.net">team@realmsystems.net</a> · <a href="privacy.html">Privacy</a> · <span id="year">2026</span></span>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Pages"><a href="/websites">Websites</a><a href="/receptionist">AI receptionist</a><a href="/automation">Automation and AI agents</a><a href="/3d">3D product sites</a><a href="/work">Work</a><a href="/start">Get a free preview</a><a href="/privacy">Privacy</a></nav>
+    <p>Realm Systems is a small independent studio. <a href="mailto:team@realmsystems.net">team@realmsystems.net</a></p>
+    <p class="foot__name" aria-hidden="true">Realm Systems</p>
   </div>
 </footer>
 
-<script>
-// Submissions go to a Google Apps Script web app, which appends a row to a
-// Google Sheet Aayan owns. No third-party form service, nothing paid, and the
-// data never leaves his own Drive. If the endpoint is empty or fails, the page
-// opens a prefilled email to team@ instead, so it is never a dead end.
-var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbmDFPZWvMmtYA6LDkrXdIanoE5Fx9ibOeVxFQ2nktmE5WXNRNmh7_dXdY7ZoXFhrfkA/exec';
-var MAIL = 'team@realmsystems.net';
-
-(function () {
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  var form = document.getElementById('f');
-  var go = document.getElementById('go');
-  var msg = document.getElementById('msg');
-  var names = { business: 'the business name', trade: 'what the business does', city: 'the city', contact: 'your email' };
-
-  function say(text, ok) {
-    msg.textContent = text;
-    msg.className = 'msg ' + (ok ? 'msg--ok' : 'msg--bad');
-    msg.style.display = 'block';
-  }
-
-  // The service pages deep-link here with ?want=receptionist and so on, so the
-  // right option is already chosen when the page opens.
-  var want = new URLSearchParams(location.search).get('want') || (location.hash.match(/^#(\w+)$/) || [])[1];
-  if (want) {
-    var sel = document.getElementById('want');
-    for (var i = 0; i < sel.options.length; i++) {
-      if (sel.options[i].value === want) { sel.selectedIndex = i; break; }
-    }
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var required = ['business', 'trade', 'city', 'contact'];
-    for (var i = 0; i < required.length; i++) {
-      var el = document.getElementById(required[i]);
-      if (!el.value.trim()) { el.focus(); say('Add ' + names[required[i]] + ' and send again.', false); return; }
-    }
-
-    var data = new FormData(form);
-    var toEmail = function () {
-      var lines = [];
-      data.forEach(function (v, k) { if (k !== 'page' && String(v).trim()) lines.push(k + ': ' + v); });
-      say('That did not go through. Your email app is opening with the details, or send them to ' + MAIL + '.', false);
-      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Enquiry from the site') + '&body=' + encodeURIComponent(lines.join('\n'));
-    };
-
-    if (!ENDPOINT) { toEmail(); return; }
-
-    data.append('page', location.href);
-    go.disabled = true;
-    go.textContent = 'Sending';
-
-    // text/plain keeps this a CORS simple request, so Apps Script answers it
-    // without needing a preflight it does not serve.
-    var body = {};
-    data.forEach(function (v, k) { body[k] = v; });
-
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body),
-    })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function () {
-        form.reset();
-        go.textContent = 'Sent';
-        say('Got it. We will come back to you within a day.', true);
-      })
-      .catch(function () {
-        go.disabled = false;
-        go.textContent = 'Send it';
-        toEmail();
-      });
-  });
-})();
-</script>
+<script type="module" src="/js/page.js?v=night1"></script>
 </body>
 </html>

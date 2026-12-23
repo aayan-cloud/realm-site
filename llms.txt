@@ -1,0 +1,30 @@
+# Realm Systems
+
+> A small independent studio that builds websites and assistants for owners of small trade businesses (land clearing, tree work, landscaping, plumbing), mostly in the United States and Canada. Contact is by email only: team@realmsystems.net. The person who answers the email is the person who builds the site. We reply within a day.
+
+## What we sell
+
+- [Websites](https://realmsystems.net/websites): one page made for the trade and the town, live within a week of the buyer's yes. The buyer sees it with their name on it before paying anything. With the assistant it is one flat monthly price, no setup fee, cancel any time. On its own it is written from scratch, paid once on delivery, and the code belongs to the buyer. On the monthly plan, who keeps what and what happens to the page after cancelling is written down for the buyer before they agree to anything.
+- [AI receptionist](https://realmsystems.net/receptionist): an automated assistant that answers customers on the owner's website, takes a name, number, town and job, and emails the request to the owner. The website version works today and can be tried in the demo below. Text-back for missed calls and voice answering are built when an owner signs. They are set up on the owner's line, and the owner pays nothing until they have seen or heard it answer.
+- [Automation and AI agents](https://realmsystems.net/automation): built around one repeating job, such as following up on quotes. Messages to customers are drafted for the owner to approve. The workflow files belong to the buyer.
+- [3D product sites](https://realmsystems.net/3d): a product modeled from photos or the maker's spec, on a page where it turns and comes apart. The model files and the page belong to the buyer.
+
+Every buyer gets the price in writing before agreeing to anything. For the monthly website plan it comes with the preview. Everything else gets a fixed price and a date in writing before any work starts. There are no prices on the site.
+
+## What the assistant does not do
+
+It does not quote a price, book time, promise an arrival time or say it is a person. It says it is automated in its first line. It answers from facts the owner has checked, and when it does not know, it says so and gives the customer the owner's number. When somebody is hurt or trapped, a tree is on a building or a power line is down, the first thing it does is tell them to call 911, stay well away and call the power company. For other trades the emergency lines are written with the owner before anything goes live. On websites it runs on Cloudflare's AI service, which by Cloudflare's published policy does not train on what people type.
+
+## Work anyone can open
+
+- [Apex Capital Advisors](https://www.apexcapitaladvisors.net/): a real estate finance firm in the United States. Written by hand, no template and no page builder.
+- [Quillfeather Land Clearing](https://preview.realmsystems.net/demo-land-clearing/): a made-up company on our own template, with a working assistant.
+- [Four-stroke engine](https://realmsystems.net/demos/engine/): built in code, runs in the browser.
+- [White PC](https://aayan-cloud.github.io/techhoman-builds/white-screen-pc/): our own 3D project, a computer that turns and comes apart.
+- Our own lead system has no public link. It searches Google Maps for a trade and a city, keeps businesses with plenty of reviews, checks for a working website, drafts a message for each and hands us a checked list. Some steps run on their own and some are still done by hand.
+
+## Other pages
+
+- [All work](https://realmsystems.net/work)
+- [Get a free preview](https://realmsystems.net/start)
+- [Privacy](https://realmsystems.net/privacy)

@@ -1,0 +1,23 @@
+# Cloudflare Pages. When two rules match one file their values are joined with a comma,
+# so the asset folders are listed one by one instead of with a single /assets/* line.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/assets/town/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/work/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/favicon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/logo.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/realm-mark.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

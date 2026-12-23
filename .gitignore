@@ -6,3 +6,10 @@ shot-*.png
 
 # local work folders, never publish
 brag-output-*/
+
+# build scratch and the internal spec
+work/
+SPEC.md
+
+# Python leftovers from building the street
+__pycache__/
