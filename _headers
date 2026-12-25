@@ -28,3 +28,9 @@
 
 /roblox/*
   X-Robots-Tag: noindex, nofollow
+
+/video/*
+  X-Robots-Tag: noindex, nofollow
+
+/n8n/*
+  X-Robots-Tag: noindex, nofollow
